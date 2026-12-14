@@ -2,7 +2,7 @@ import numpy as np
 import cv2 as cv
 
 rostro = cv.CascadeClassifier('haarcascade_frontalface_alt2.xml')
-cap = cv.VideoCapture('./dataset/caras.mp4')
+cap = cv.VideoCapture('./videos/Hombre_1.mkv')
 x=y=w=h= 0
 img=imgr=0
 count = 0
@@ -19,7 +19,7 @@ while True:
         imgr = cv.resize(img, (100,100))
         count = count + 1   
     
-    name = './dataset/tornado/tornado'+str(count)+'.jpg'
+    name = './dataset/hombre_1/hombre_1'+str(count)+'.jpg'
     cv.imwrite(name, imgr)
     cv.imshow('rostros', frame)
     #cv.imshow('cara', img)

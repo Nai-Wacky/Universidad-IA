@@ -512,10 +512,10 @@ class Juego:
         X_test = scaler.transform(X_test)
 
         clf = MLPClassifier(
-            hidden_layer_sizes=(64, 32),
+            hidden_layer_sizes=(128, 64),
             activation="relu",
             solver="adam",
-            max_iter=2000,
+            max_iter=5000,
             random_state=42,
         )
         clf.fit(X_train, y_train)
@@ -555,8 +555,6 @@ class Juego:
             "A - Auto (usa MLP entrenado)",
             "T - Entrenar MLP",
             "C - Exportar datos a CSV",
-            "G - Graficar datos 2D",
-            "F - Fullscreen (toggle)",
             "Q - Salir",
         ]
         x0 = int(80 * self.scale)

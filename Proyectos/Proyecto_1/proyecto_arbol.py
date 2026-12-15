@@ -537,8 +537,6 @@ class Juego:
             "A - Auto (usa Árbol de Decisión entrenado)",
             "T - Entrenar Árbol de Decisión",
             "C - Exportar datos a CSV",
-            "G - Graficar datos 2D",
-            "F - Fullscreen (toggle)",
             "Q - Salir",
         ]
         x0 = int(80 * self.scale)

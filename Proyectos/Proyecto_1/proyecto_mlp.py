@@ -500,7 +500,6 @@ class Juego:
             self.modelo_entrenado = True
             return True, f"Modelo trivial entrenado: siempre acción {self.clase_unica} ({NOMBRES_ACCION[self.clase_unica]})."
 
-        # Si alguna clase tiene muy pocos ejemplos (< 2), evitamos stratify para que no falle
         conteos = [y.count(c) for c in clases]
         strat = y if min(conteos) >= 2 else None
 
@@ -512,11 +511,11 @@ class Juego:
         X_test = scaler.transform(X_test)
 
         clf = MLPClassifier(
-            hidden_layer_sizes=(128, 64),
-            activation="relu",
-            solver="adam",
-            max_iter=5000,
-            random_state=42,
+            hidden_layer_sizes=(200), #Tamaño de las capas ocultas
+            activation="relu", #Función de activación ReLU, Ayuda a capturar relaciones no lineales
+            solver="adam", # Optimizador Adam, eficiente para grandes conjuntos de datos
+            max_iter=1000, # Número máximo de iteraciones para el entrenamiento
+            random_state=42, # Semilla para reproducibilidad
         )
         clf.fit(X_train, y_train)
         acc = clf.score(X_test, y_test)

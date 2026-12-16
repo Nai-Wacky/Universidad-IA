@@ -19,6 +19,10 @@ SMOOTH_WINDOW = 5
 MOSTRAR_VENTANA = True
 GUARDAR_VIDEO = True
 
+# Tamaño máximo de visualización en pantalla (ajusta según tu laptop)
+MAX_DISPLAY_W = 960
+MAX_DISPLAY_H = 540
+WINDOW_NAME = 'Evaluacion CNN - Desastres Naturales'
 
 def dibujar_panel_probabilidades(frame, probs, clases):
     """Dibuja un panel semitransparente en la esquina superior derecha con las probabilidades."""
@@ -103,6 +107,15 @@ def main():
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
+    if MOSTRAR_VENTANA:
+        # Escala proporcional sin agrandar videos que ya sean pequeños
+        escala = min(MAX_DISPLAY_W / width, MAX_DISPLAY_H / height, 1.0)
+        disp_w = int(width * escala)
+        disp_h = int(height * escala)
+
+        cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(WINDOW_NAME, disp_w, disp_h)
+
     writer = None
     if GUARDAR_VIDEO:
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
@@ -131,7 +144,7 @@ def main():
                 writer.write(frame)
 
             if MOSTRAR_VENTANA:
-                cv2.imshow('Evaluacion CNN - Desastres Naturales', frame)
+                cv2.imshow(WINDOW_NAME, frame)
                 if cv2.waitKey(1) & 0xFF == ord('q'):
                     break
     finally:

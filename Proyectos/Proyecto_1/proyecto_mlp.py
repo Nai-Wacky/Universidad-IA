@@ -514,6 +514,7 @@ class Juego:
             hidden_layer_sizes=(200), 
             activation="relu", 
             solver="adam", 
+            learning_rate_init=0.001,
             max_iter=1000, 
             random_state=42, 
         )

@@ -9,7 +9,7 @@ CASCADE_PATH = './haarcascade_frontalface_alt.xml'
 MODEL_PATH = './riesgo.h5'
 DATASET_DIR = './datasets'  # Se usa para leer las clases en el mismo orden si CLASES está vacío
 IMG_SIZE = (128, 128)       # (ancho, alto) -> IMG_W, IMG_H en CNNriesgo.ipynb
-UMBRAL_CONFIANZA = 0.70     # Mínimo de probabilidad para asignar una identidad
+UMBRAL_CONFIANZA = 0.60     # Mínimo de probabilidad para asignar una identidad
 
 # Puedes escribir las clases manualmente en el mismo orden que imprimió la celda 3,
 # o dejarlo vacío [] para leerlas automáticamente desde DATASET_DIR.
